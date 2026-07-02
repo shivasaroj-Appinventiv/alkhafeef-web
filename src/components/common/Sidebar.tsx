@@ -44,7 +44,6 @@ const controlItems = [
     href: "/profile/notification-preferences",
     icon: Bell,
   },
-  { label: "Deactivate Profile", href: "/profile/deactivate", icon: UserX },
 ];
 
 export default function Sidebar({ user: initialUser }: SidebarProps) {
@@ -83,6 +82,19 @@ export default function Sidebar({ user: initialUser }: SidebarProps) {
       })
     );
   };
+
+  const handleDeactivateProfile = () => {
+    dispatch(
+      openDialog({
+        open:true,
+        message: "Are you sure you want to deactivate your profile? This action cannot be undone.",
+        onConfirm: async () => {
+          // Add your deactivation logic here
+          console.log("Profile deactivated");
+        },
+      })
+    )
+  }
 
   const handleEditProfile = () => {
     dispatch(
@@ -169,6 +181,16 @@ export default function Sidebar({ user: initialUser }: SidebarProps) {
               {label}
             </Link>
           })}
+
+          <button
+            type="button"
+            onClick={handleDeactivateProfile}
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white/85 transition hover:bg-white/10 cursor-pointer"
+          >
+            <UserX size={16} />
+            Deactivate Profile
+          </button>
+
           <button
             type="button"
             onClick={onLogoutClick}

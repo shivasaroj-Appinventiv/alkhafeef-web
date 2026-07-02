@@ -112,11 +112,11 @@ export default function Header({ lang = "en" }: HeaderProps) {
 
             {/* Notifications */}
             {isLoggedIn && (
-              <button className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-slate-300 hover:bg-slate-50">
+              <Link href="/profile/notifications" className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-slate-300 hover:bg-slate-50">
                 <Bell className="h-5 w-5" />
                 {/* Unread dot */}
                 <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-[#e05c2a]" />
-              </button>
+              </Link>
             )}
           </div>
         </div>
