@@ -53,6 +53,8 @@ export const STORE_ENDPOINTS = {
   ITEM_DETAIL: `${API_V1.USER_STORE}/itemDetails`,
   FAVOURITE_ITEM_LIST: `${API_V1.USER_STORE}/favouriteItemList`,
   MY_STORE_LIST: `${API_V1.USER_STORE}/myStoreList`,
+  ITEM_SEARCH_LIST: `${API_V1.USER_STORE}/itemSearchList`,
+  TOP_SEARCH_MENU: `${API_V1.USER_STORE}/topSearchMenu`,
 } as const;
 
 /** CMS / static content pages */

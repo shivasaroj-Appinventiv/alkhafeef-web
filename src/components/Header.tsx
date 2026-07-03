@@ -50,19 +50,15 @@ export default function Header({ lang = "en" }: HeaderProps) {
             <label htmlFor="site-search" className="sr-only">
               Search Item
             </label>
-            <div className="relative mx-auto max-w-2xl">
-              <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-400">
+            <Link href="/search" className="relative mx-auto max-w-2xl">
+              <span className="pointer-events-none absolute inset-y-3 left-4 flex items-center text-slate-400">
                 <Search className="h-5 w-5" />
               </span>
-              <input
+              <button
                 id="site-search"
-                type="search"
-                placeholder="Search Item"
-                value={searchValue}
-                onChange={(e) => setSearchValue(e.target.value)}
-                className="w-full rounded-full border border-slate-200 bg-slate-50 px-14 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+                className="w-full rounded-full border border-slate-200 bg-slate-50 px-14 py-6 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 cursor-pointer"
               />
-            </div>
+            </Link>
           </div>
 
           {/* Right actions */}
