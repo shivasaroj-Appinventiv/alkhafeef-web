@@ -4,6 +4,7 @@ import { signOut } from "next-auth/react";
 import type { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { clearAuthCallbackUrl } from "@/lib/auth/auth-url";
 import { APP_ENDPOINTS } from "@/lib/api/endpoints";
+import { invalidateAccessTokenCache } from "@/lib/api/session-cache";
 
 export async function logoutUser(router?: AppRouterInstance) {
   try {
@@ -13,6 +14,7 @@ export async function logoutUser(router?: AppRouterInstance) {
   }
 
   clearAuthCallbackUrl();
+  invalidateAccessTokenCache();
   await signOut({ redirect: false });
 
   if (router) {

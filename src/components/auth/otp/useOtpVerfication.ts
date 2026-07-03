@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { getSession, signIn } from "next-auth/react";
+import { invalidateAccessTokenCache } from "@/lib/api/session-cache";
 import { authService } from "@/services/auth.service";
 import { toastService } from "@/utils/toast.service";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -57,6 +58,7 @@ export const useOtpVerification = () => {
           return;
         }
 
+        invalidateAccessTokenCache();
         const session = await getSession();
         if (!session?.accessToken) {
           toastService.showToast("Invalid OTP", "error");
@@ -86,6 +88,7 @@ export const useOtpVerification = () => {
           return;
         }
 
+        invalidateAccessTokenCache();
         const session = await getSession();
         if (!session?.accessToken) {
           toastService.showToast("Invalid OTP", "error");

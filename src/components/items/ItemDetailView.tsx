@@ -18,7 +18,6 @@ export default function ItemDetailView({ item, lang = "en" }: Props) {
     selections,
     toggleModifier,
     totalPrice,
-    isMutating,
     hasModifiers,
     addToCart,
   } = useItemDetailCart(item);
@@ -44,7 +43,6 @@ export default function ItemDetailView({ item, lang = "en" }: Props) {
           item={item}
           lang={lang}
           onAddToCart={addToCart}
-          isMutating={isMutating}
         />
 
         {hasModifiers ? (
@@ -71,9 +69,9 @@ export default function ItemDetailView({ item, lang = "en" }: Props) {
 
       {item.isAvailable ? (
         <ItemDetailFooter
+          item={item}
           totalPrice={totalPrice}
           onAddToCart={addToCart}
-          isMutating={isMutating}
         />
       ) : null}
     </div>

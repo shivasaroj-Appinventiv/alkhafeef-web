@@ -12,9 +12,12 @@ import { useRequireAuth } from "./useRequireAuth";
 
 export function useWishlist(menuItem: MenuItem) {
   const dispatch = useAppDispatch();
-  const state = useAppSelector((state) => state);
-  const isWishlisted = selectIsWishlisted(state, menuItem);
-  const isMutating = selectIsWishlistItemMutating(state, menuItem._id);
+  const isWishlisted = useAppSelector((state) =>
+    selectIsWishlisted(state, menuItem),
+  );
+  const isMutating = useAppSelector((state) =>
+    selectIsWishlistItemMutating(state, menuItem._id),
+  );
   const { requireAuth } = useRequireAuth();
 
   const toggleWishlist = () => {

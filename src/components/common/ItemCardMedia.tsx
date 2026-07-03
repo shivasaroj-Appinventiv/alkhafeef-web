@@ -25,17 +25,6 @@ export default function ItemCardMedia({ item, className = "" }: Props) {
           className="object-contain p-4 transition-transform duration-300 group-hover:scale-105"
         />
       ) : null}
-
-      {isVideo && item.itemImageUrl ? (
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          src={item.itemImageUrl}
-          className="absolute inset-0 h-full w-full rounded-2xl object-cover"
-        />
-      ) : null}
     </div>
   );
 }

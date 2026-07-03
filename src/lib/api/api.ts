@@ -1,7 +1,11 @@
 import { toastService } from "@/utils/toast.service";
 import axios, { type InternalAxiosRequestConfig } from "axios";
-import { getSession, signOut } from "next-auth/react";
+import { signOut } from "next-auth/react";
 import { CLIENT_API_BASE_URL } from "@/lib/api/config";
+import {
+  getCachedAccessToken,
+  invalidateAccessTokenCache,
+} from "@/lib/api/session-cache";
 
 export interface ApiRequestConfig extends InternalAxiosRequestConfig {
   skipSignOutOn401?: boolean;
@@ -25,8 +29,7 @@ api.interceptors.request.use(
       new Date().getTimezoneOffset() * -60 * 1000,
     );
 
-    const session = await getSession();
-    const token = session?.accessToken;
+    const token = await getCachedAccessToken();
 
     if (config.useBasicAuth) {
       config.headers["x-use-basic-auth"] = "true";
@@ -70,6 +73,7 @@ api.interceptors.response.use(
       isSessionInvalidError(error?.response?.status, error?.response?.data);
 
     if (shouldSignOut) {
+      invalidateAccessTokenCache();
       await signOut({ redirect: false });
     }
 

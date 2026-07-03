@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { Search, ShoppingCart, Moon, Bell } from "lucide-react";
-import { useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { openModal, setStep } from "@/redux/slices/authModalSlice";
 import { useSession } from "next-auth/react";
@@ -15,7 +14,6 @@ interface HeaderProps {
 }
 
 export default function Header({ lang = "en" }: HeaderProps) {
-  const [searchValue, setSearchValue] = useState("");
   const dispatch = useAppDispatch();
 
   const { data: session } = useSession();

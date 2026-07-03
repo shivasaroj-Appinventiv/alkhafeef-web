@@ -5,7 +5,10 @@ import {
   buildUpdateCartQuantityPayload,
 } from "@/lib/cart/cart-payload";
 import {
-  CartItem,
+  createOptimisticCartLine,
+  findCartLineForMutation,
+} from "@/lib/cart/cart-optimistic";
+import {
   CartListApiResponse,
   CartListData,
   CartState,
@@ -14,11 +17,9 @@ import type { MenuItem } from "@/types/menu";
 import {
   createAsyncThunk,
   createSlice,
-  PayloadAction,
+  type PayloadAction,
 } from "@reduxjs/toolkit";
 import { RootState } from "../store";
-
-
 
 const initialState: CartState = {
   items: [],
@@ -42,16 +43,30 @@ export const addMenuItemToCart = createAsyncThunk(
     const menuItem = "menuItem" in arg ? arg.menuItem : arg;
     const modGroups = "menuItem" in arg ? (arg.modGroups ?? []) : [];
     const state = getState() as RootState;
-    const existing = selectCartLineByMenuItemId(state, menuItem._id);
+    const existing = findCartLineForMutation(state.cart, menuItem, modGroups);
 
-    if (existing && modGroups.length === 0) {
-      await dispatch(increaseCartItem(menuItem));
-      return;
+    try {
+      if (existing) {
+        const payload = buildUpdateCartQuantityPayload(existing, true, 1);
+        await cartService.updateCartQuantity(payload);
+        return {
+          type: "increment" as const,
+          menuItemId: menuItem._id,
+          cartLineId: existing._id,
+        };
+      }
+
+      const payload = buildAddToCartPayload(menuItem, undefined, modGroups);
+      await cartService.addToCart(payload);
+      return {
+        type: "add" as const,
+        menuItem,
+        modGroups,
+      };
+    } catch (error) {
+      await dispatch(fetchCart());
+      throw error;
     }
-
-    const payload = buildAddToCartPayload(menuItem, undefined, modGroups);
-    await cartService.addToCart(payload);
-    await dispatch(fetchCart());
   },
 );
 
@@ -59,16 +74,25 @@ export const increaseCartItem = createAsyncThunk(
   "cart/increaseCartItem",
   async (menuItem: MenuItem, { getState, dispatch }) => {
     const state = getState() as RootState;
-    const existing = selectCartLineByMenuItemId(state, menuItem._id);
+    const existing = findCartLineForMutation(state.cart, menuItem);
 
     if (!existing) {
       await dispatch(addMenuItemToCart(menuItem));
-      return;
+      return { type: "delegated" as const };
     }
 
-    const payload = buildUpdateCartQuantityPayload(existing, true, 1);
-    await cartService.updateCartQuantity(payload);
-    await dispatch(fetchCart());
+    try {
+      const payload = buildUpdateCartQuantityPayload(existing, true, 1);
+      await cartService.updateCartQuantity(payload);
+      return {
+        type: "increment" as const,
+        menuItemId: menuItem._id,
+        cartLineId: existing._id,
+      };
+    } catch (error) {
+      await dispatch(fetchCart());
+      throw error;
+    }
   },
 );
 
@@ -76,19 +100,32 @@ export const decreaseCartItem = createAsyncThunk(
   "cart/decreaseCartItem",
   async (menuItem: MenuItem, { getState, dispatch }) => {
     const state = getState() as RootState;
-    const existing = selectCartLineByMenuItemId(state, menuItem._id);
+    const existing = findCartLineForMutation(state.cart, menuItem);
 
-    if (!existing) return;
+    if (!existing) return { type: "noop" as const };
 
-    if (existing.quantity <= 1) {
-      const payload = buildRemoveFromCartPayload(existing, 1);
-      await cartService.removeFromCart(payload);
-    } else {
+    try {
+      if (existing.quantity <= 1) {
+        const payload = buildRemoveFromCartPayload(existing, 1);
+        await cartService.removeFromCart(payload);
+        return {
+          type: "remove" as const,
+          cartLineId: existing._id,
+          menuItemId: menuItem._id,
+        };
+      }
+
       const payload = buildUpdateCartQuantityPayload(existing, false, 1);
       await cartService.updateCartQuantity(payload);
+      return {
+        type: "decrement" as const,
+        cartLineId: existing._id,
+        menuItemId: menuItem._id,
+      };
+    } catch (error) {
+      await dispatch(fetchCart());
+      throw error;
     }
-
-    await dispatch(fetchCart());
   },
 );
 
@@ -99,15 +136,23 @@ export const removeCartLine = createAsyncThunk(
     const cartLine = state.cart.items.find((item) => item._id === cartLineId);
 
     if (!cartLine) {
-      return { menuItemId: null };
+      return { type: "noop" as const, menuItemId: null };
     }
 
     const menuItemId = cartLine.itemDetails._id;
-    const payload = buildRemoveFromCartPayload(cartLine);
-    await cartService.removeFromCart(payload);
-    await dispatch(fetchCart());
 
-    return { menuItemId };
+    try {
+      const payload = buildRemoveFromCartPayload(cartLine);
+      await cartService.removeFromCart(payload);
+      return {
+        type: "remove" as const,
+        cartLineId,
+        menuItemId,
+      };
+    } catch (error) {
+      await dispatch(fetchCart());
+      throw error;
+    }
   },
 );
 
@@ -116,6 +161,54 @@ const mutationThunks = [
   increaseCartItem,
   decreaseCartItem,
 ] as const;
+
+function applyCartMutation(
+  state: CartState,
+  action: {
+    type: "increment" | "decrement" | "remove" | "add" | "delegated" | "noop";
+    cartLineId?: string;
+    menuItem?: MenuItem;
+    modGroups?: unknown[];
+  },
+) {
+  if (action.type === "noop" || action.type === "delegated") {
+    return;
+  }
+
+  if (action.type === "increment") {
+    const line = state.items.find((item) => item._id === action.cartLineId);
+    if (line) line.quantity += 1;
+    return;
+  }
+
+  if (action.type === "decrement") {
+    const line = state.items.find((item) => item._id === action.cartLineId);
+    if (line) line.quantity = Math.max(0, line.quantity - 1);
+    return;
+  }
+
+  if (action.type === "remove" && action.cartLineId) {
+    state.items = state.items.filter((item) => item._id !== action.cartLineId);
+    return;
+  }
+
+  if (action.type === "add" && action.menuItem) {
+    const existing = findCartLineForMutation(
+      state,
+      action.menuItem,
+      action.modGroups ?? [],
+    );
+
+    if (existing) {
+      existing.quantity += 1;
+      return;
+    }
+
+    state.items.push(
+      createOptimisticCartLine(action.menuItem, action.modGroups ?? []),
+    );
+  }
+}
 
 const cartSlice = createSlice({
   name: "cart",
@@ -161,6 +254,10 @@ const cartSlice = createSlice({
               (id) => id !== menuItemId,
             );
           }
+
+          if (action.payload && typeof action.payload === "object") {
+            applyCartMutation(state, action.payload);
+          }
         })
         .addCase(thunk.rejected, (state, action) => {
           const menuItemId = getMenuItemIdFromThunkArg(action.meta.arg);
@@ -188,6 +285,12 @@ const cartSlice = createSlice({
             (id) => id !== menuItemId,
           );
         }
+
+        if (action.payload?.type === "remove" && action.payload.cartLineId) {
+          state.items = state.items.filter(
+            (item) => item._id !== action.payload.cartLineId,
+          );
+        }
       })
       .addCase(removeCartLine.rejected, (state, action) => {
         const cartLineId = action.meta.arg as string;
@@ -205,7 +308,12 @@ const cartSlice = createSlice({
 function getMenuItemIdFromThunkArg(arg: unknown) {
   if (typeof arg === "string") return null;
   if (arg && typeof arg === "object") {
-    if ("menuItem" in arg && arg.menuItem && typeof arg.menuItem === "object" && "_id" in arg.menuItem) {
+    if (
+      "menuItem" in arg &&
+      arg.menuItem &&
+      typeof arg.menuItem === "object" &&
+      "_id" in arg.menuItem
+    ) {
       return String((arg.menuItem as MenuItem)._id);
     }
     if ("_id" in arg) {

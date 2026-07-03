@@ -6,9 +6,9 @@ import { STORE_ENDPOINTS, getItemDetailsUrl } from "./api/endpoints";
 import { applyItemStamps } from "./menu/stamp";
 
 /**
- * Fetch menus — returns Promise<MenuResponse> (safe for Promise.all)
+ * Fetch menus — deduplicated per request via React cache().
  */
-export async function fetchMenList(): Promise<MenuData[]> {
+export const fetchMenList = cache(async (): Promise<MenuData[]> => {
   const options: FetchMenuOptions = {
     servicesAvailable: "pickup",
     lang: "en",
@@ -36,7 +36,7 @@ export async function fetchMenList(): Promise<MenuData[]> {
     throw new Error("Invalid menu response structure");
   }
   return data.data;
-}
+});
 
 export const getMenuItemList = cache(
   async (categoryId: string, userId?: string) => {
@@ -71,11 +71,21 @@ export const getMenuItemDetail = cache(
     const url = getItemDetailsUrl(API_BASE_URL, itemId);
 
     try {
-      const response = await fetch(url, {
+      let response = await fetch(url, {
         method: "GET",
-        headers: buildServerBackendHeaders({ accessToken: options.accessToken }),
+        headers: buildServerBackendHeaders({
+          accessToken: options.accessToken,
+        }),
         cache: "no-store",
       });
+
+      if (response.status === 401) {
+        response = await fetch(url, {
+          method: "GET",
+          headers: buildServerBackendHeaders({ useBasicAuth: true }),
+          cache: "no-store",
+        });
+      }
 
       if (!response.ok) {
         const errorBody = await response.text();

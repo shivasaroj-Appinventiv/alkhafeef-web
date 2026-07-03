@@ -64,6 +64,11 @@ export default function SearchPageView() {
   );
   const hasCategory = searchCategories.length > 0;
 
+  const searchItemMenuItems = useMemo(
+    () => searchItems.map((item) => toMenuItem(item)),
+    [searchItems],
+  );
+
   const loadRecentSearches = useCallback(() => {
     const recent = getRecentSearches();
     setSearchData(recent);
@@ -143,27 +148,33 @@ export default function SearchPageView() {
     return () => controller.abort();
   }, [hasSearchKey, trimmedSearchKey, servicesType, loadRecentSearches]);
 
-  const handleClearSearch = () => {
+  const handleClearSearch = useCallback(() => {
     setSearchKey("");
     setNoResult(false);
     setIsLoading(true);
     loadRecentSearches();
-  };
+  }, [loadRecentSearches]);
 
-  const handleExplore = (entry: SearchResult) => {
-    saveRecentSearch(entry);
+  const handleExplore = useCallback(
+    (entry: SearchResult) => {
+      saveRecentSearch(entry);
 
-    if (isSearchCategory(entry)) {
-      router.push(`/explore-menu/${entry._id}`);
-      return;
-    }
+      if (isSearchCategory(entry)) {
+        router.push(`/explore-menu/${entry._id}`);
+        return;
+      }
 
-    router.push(`/items/${entry._id}?menuId=${entry.menuId}`);
-  };
+      router.push(`/items/${entry._id}?menuId=${entry.menuId}`);
+    },
+    [router],
+  );
 
-  const handleTopMenu = (category: TopSearchMenuItem) => {
-    router.push(`/explore-menu/${category._id}`);
-  };
+  const handleTopMenu = useCallback(
+    (category: TopSearchMenuItem) => {
+      router.push(`/explore-menu/${category._id}`);
+    },
+    [router],
+  );
 
   const showLoader = isLoading && searchData.length === 0;
   const showNoResult = hasSearchKey && noResult && !isSearching;
@@ -261,12 +272,12 @@ export default function SearchPageView() {
 
             {searchItems.length > 0 ? (
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {searchItems.map((item) => (
+                {searchItems.map((item, index) => (
                   <div
                     key={item._id}
                     onClickCapture={() => saveRecentSearch(item)}
                   >
-                    <ItemCard item={toMenuItem(item)} />
+                    <ItemCard item={searchItemMenuItems[index]} />
                   </div>
                 ))}
               </div>

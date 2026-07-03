@@ -65,11 +65,14 @@ export function buildSelectedModGroupsPayload(
         .filter((modifier) => selectedIds.includes(modifier._id))
         .map((modifier) => ({
           _id: modifier._id,
-          sdmId: modifier.sdmId,
-          quantity: 1,
-          price: modifier.price,
-          nameEnglish: modifier.nameEnglish,
+          isAvailable: modifier.isAvailable,
+          maximum: modifier.maximum,
+          minimum: modifier.minimum,
           nameArabic: modifier.nameArabic,
+          nameEnglish: modifier.nameEnglish,
+          price: modifier.price,
+          sdmId: modifier.sdmId,
+          count: 1,
         }));
 
       if (!selectedModifiers.length) {
@@ -78,8 +81,13 @@ export function buildSelectedModGroupsPayload(
 
       return {
         _id: group._id,
+        isAvailable: group.isAvailable,
+        isRequired: group.isRequired,
+        maximum: group.maximum,
+        minimum: group.minimum,
         modGroupId: group.modGroupId,
         modType: group.modType,
+        modifiersId: group.modifiersId,
         title: group.title,
         titleUn: group.titleUn,
         modifiers: selectedModifiers,

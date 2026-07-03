@@ -4,18 +4,17 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ReduxProvider from "@/redux/provider";
-import AuthModal from "@/components/auth/authModel";
 import RecaptchaProvider from "@/providers/RecaptchaProvider";
 import { ToastContainer } from "react-toastify";
 import { Suspense } from "react";
 import AuthSessionProvider from "@/providers/SessionProvider";
 import LoginPrompt from "@/components/auth/LoginPrompt";
+import LazyOverlays from "@/components/LazyOverlays";
 
 import GLobalDialogs from "@/shared/GlobalDialogs";
 import CartInitializer from "@/providers/CartInitializer";
 import WishlistInitializer from "@/providers/WishlistInitializer";
 import LocationInitializer from "@/providers/LocationInitializer";
-import LocationSelection from "@/components/location-selection/LocationSelection";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -58,8 +57,7 @@ export default function RootLayout({
               <main className="bg-[#f6efe5]">{children}</main>
 
               <Footer />
-              <AuthModal />
-              <LocationSelection />
+              <LazyOverlays />
             </ReduxProvider>
           </AuthSessionProvider>
         </RecaptchaProvider>

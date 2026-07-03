@@ -3,13 +3,14 @@ import { getServerBackendConfig } from "@/lib/api/config.server";
 interface BuildServerBackendHeadersOptions {
   accessToken?: string;
   forwardHeaders?: Headers;
+  useBasicAuth?: boolean;
 }
 
 export function buildServerBackendHeaders(
   options: BuildServerBackendHeadersOptions = {},
 ) {
   const { API_KEY, API_BASIC_AUTH } = getServerBackendConfig();
-  const { accessToken, forwardHeaders } = options;
+  const { accessToken, forwardHeaders, useBasicAuth: forceBasicAuth } = options;
 
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -23,7 +24,8 @@ export function buildServerBackendHeaders(
   };
 
   const forwardedAuth = forwardHeaders?.get("authorization");
-  const useBasicAuth = forwardHeaders?.get("x-use-basic-auth") === "true";
+  const useBasicAuth =
+    forceBasicAuth || forwardHeaders?.get("x-use-basic-auth") === "true";
 
   if (useBasicAuth) {
     headers.authorization = `Basic ${API_BASIC_AUTH}`;

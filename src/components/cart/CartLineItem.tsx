@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronDown, Minus, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -62,6 +63,9 @@ export default function CartLineItem({ cartLine }: Props) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const imageSrc = cartLine.itemDetails.itemImageUrl?.trim();
   const description = cartLine.itemDetails.descriptionEnglish?.trim();
+  const itemDetailHref = `/items/${cartLine.itemDetails._id}?menuId=${cartLine.menuId || cartLine.itemDetails.menuId}`;
+  const isCustomised =
+    cartLine.isCustomised || cartLine.itemDetails.isCustomised;
 
   const handleRemove = () => {
     confirmCartRemoval(
@@ -75,7 +79,10 @@ export default function CartLineItem({ cartLine }: Props) {
   return (
     <article className="rounded-2xl border border-[#efe8dc] bg-white p-4 shadow-sm">
       <div className="flex gap-4">
-        <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#f7f2ea]">
+        <Link
+          href={itemDetailHref}
+          className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#f7f2ea]"
+        >
           {imageSrc ? (
             <Image
               src={imageSrc}
@@ -85,24 +92,26 @@ export default function CartLineItem({ cartLine }: Props) {
               className="object-contain p-2"
             />
           ) : null}
-        </div>
+        </Link>
 
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h3 className="font-semibold text-[#2d4a3e]">
-                {cartLine.itemDetails.nameEnglish}
-              </h3>
+              <Link href={itemDetailHref}>
+                <h3 className="font-semibold text-[#2d4a3e] hover:text-[#F26A21]">
+                  {cartLine.itemDetails.nameEnglish}
+                </h3>
+              </Link>
               <p className="mt-1 font-bold text-[#42695a]">
                 SR {cartLine.itemDetails.price}
               </p>
-              {cartLine.isCustomised || cartLine.itemDetails.isCustomised ? (
-                <button
-                  type="button"
-                  className="mt-1 text-sm font-semibold text-[#F26A21] cursor-pointer"
+              {isCustomised ? (
+                <Link
+                  href={itemDetailHref}
+                  className="mt-1 inline-block text-sm font-semibold text-[#F26A21] hover:underline"
                 >
                   Customize
-                </button>
+                </Link>
               ) : null}
             </div>
 

@@ -10,12 +10,15 @@ interface AddToCartButtonProps {
   size?: "sm" | "md";
   /** When true, add/increment runs directly (used on the item detail page). */
   forceDirectAdd?: boolean;
+  /** Custom add handler (e.g. item detail page with modifier validation). */
+  onAdd?: () => void;
 }
 
 export default function AddToCartButton({
   item,
   size = "sm",
   forceDirectAdd = false,
+  onAdd,
 }: AddToCartButtonProps) {
   const router = useRouter();
   const {
@@ -35,6 +38,10 @@ export default function AddToCartButton({
   const handleAdd = () => {
     if (item.isCustomised && !forceDirectAdd) {
       openItemDetails();
+      return;
+    }
+    if (onAdd) {
+      onAdd();
       return;
     }
     addToCart();
@@ -57,6 +64,7 @@ export default function AddToCartButton({
         type="button"
         disabled
         className={`
+          inline-flex shrink-0 items-center justify-center
           ${buttonHeight} min-w-[120px] rounded-full
           bg-gray-200 px-4
           text-sm font-semibold
@@ -76,6 +84,7 @@ export default function AddToCartButton({
         disabled={isMutating}
         onClick={handleAdd}
         className={`
+          inline-flex shrink-0 items-center justify-center
           ${buttonHeight} rounded-full
           bg-[#F26A21]
           ${buttonPadding}
@@ -98,26 +107,20 @@ export default function AddToCartButton({
     );
   }
 
-  const qtyHeight = size === "md" ? "h-12" : "h-11";
-  const qtyButtonWidth = size === "md" ? "w-12" : "w-11";
+  const qtyHeight = size === "md" ? "h-11" : "h-10";
+  const qtyButtonSize = size === "md" ? "h-11 w-11" : "h-10 w-10";
 
   return (
-    <div
-      className={`
-        flex ${qtyHeight} items-center overflow-hidden
-        rounded-full border border-[#d9cdbd]
-        bg-white shadow-sm
-      `}
-    >
+    <div className={`inline-flex w-fit shrink-0 items-center gap-1 ${qtyHeight}`}>
       <button
         type="button"
         disabled={isMutating}
         onClick={decreaseQuantity}
         aria-label={quantity === 1 ? "Remove item" : "Decrease quantity"}
         className={`
-          flex h-full ${qtyButtonWidth} items-center justify-center
-          text-[#F26A21]
-          hover:bg-orange-50
+          flex ${qtyButtonSize} shrink-0 items-center justify-center
+          rounded-xl bg-[#F26A21] text-white
+          transition hover:bg-[#e65f17]
           disabled:opacity-50
           cursor-pointer
         `}
@@ -125,7 +128,7 @@ export default function AddToCartButton({
         {quantity === 1 ? <Trash2 size={18} /> : <Minus size={18} />}
       </button>
 
-      <span className="w-10 text-center font-semibold">
+      <span className="min-w-[2rem] px-1 text-center text-sm font-semibold text-[#2d4a3e]">
         {isMutating ? "..." : quantity}
       </span>
 
@@ -135,9 +138,9 @@ export default function AddToCartButton({
         onClick={handleIncrease}
         aria-label="Increase quantity"
         className={`
-          flex h-full ${qtyButtonWidth} items-center justify-center
-          bg-[#F26A21]
-          text-white
+          flex ${qtyButtonSize} shrink-0 items-center justify-center
+          rounded-xl bg-[#F26A21] text-white
+          transition hover:bg-[#e65f17]
           disabled:opacity-50
           cursor-pointer
         `}

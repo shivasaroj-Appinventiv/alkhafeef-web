@@ -1,21 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { Flame, Loader2 } from "lucide-react";
+import { Flame } from "lucide-react";
+import AddToCartButton from "@/components/common/AddToCartButton";
 import type { MenuItemDetail } from "@/types/menu";
 
 interface Props {
   item: MenuItemDetail;
   lang?: "en" | "ar";
   onAddToCart: () => void;
-  isMutating?: boolean;
 }
 
 export default function ItemDetailHeader({
   item,
   lang = "en",
   onAddToCart,
-  isMutating = false,
 }: Props) {
   const name = lang === "ar" ? item.nameArabic : item.nameEnglish;
   const description =
@@ -53,21 +52,14 @@ export default function ItemDetailHeader({
           ) : null}
 
           {item.isAvailable ? (
-            <button
-              type="button"
-              disabled={isMutating}
-              onClick={onAddToCart}
-              className="mt-3 rounded-full bg-[#F26A21] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#e65f17] disabled:opacity-50 cursor-pointer"
-            >
-              {isMutating ? (
-                <span className="inline-flex items-center gap-2">
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  Adding...
-                </span>
-              ) : (
-                "Add to Cart"
-              )}
-            </button>
+            <div className="mt-3 w-fit">
+              <AddToCartButton
+                item={item}
+                size="md"
+                forceDirectAdd
+                onAdd={onAddToCart}
+              />
+            </div>
           ) : null}
         </div>
       </div>
