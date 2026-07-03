@@ -16,7 +16,7 @@ interface Props {
 const mapContainerStyle = {
   width: "100%",
   height: "100%",
-  minHeight: "420px",
+  minHeight: "240px",
   borderRadius: "16px",
 };
 
@@ -101,7 +101,7 @@ export default function StoreMap({
 
   if (!apiKey) {
     return (
-      <div className="flex h-full min-h-[420px] items-center justify-center rounded-2xl bg-[#f3eee4] text-sm text-gray-500">
+      <div className="flex h-full min-h-[240px] items-center justify-center rounded-2xl bg-[#f3eee4] text-sm text-gray-500 sm:min-h-[320px] lg:min-h-[420px]">
         Add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY in .env.local
       </div>
     );

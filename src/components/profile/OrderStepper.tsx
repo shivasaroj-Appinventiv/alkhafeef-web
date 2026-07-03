@@ -48,14 +48,14 @@ export default function OrderStepper({ orderStatus }: OrderStepperProps) {
   }
 
   return (
-    <div className="w-full py-4 px-2">
+    <div className="w-full px-1 py-4 sm:px-2">
       <div className="relative flex items-center justify-between">
         {/* Connector Line Background */}
-        <div className="absolute left-0 right-0 top-1/2 h-1 -translate-y-1/2 bg-slate-100" />
+        <div className="absolute left-0 right-0 top-5 h-0.5 -translate-y-1/2 bg-slate-100 sm:top-1/2 sm:h-1" />
 
         {/* Active Connector Line Fill */}
         <div
-          className="absolute left-0 top-1/2 h-1 -translate-y-1/2 bg-[#3d6358] transition-all duration-500"
+          className="absolute left-0 top-5 h-0.5 -translate-y-1/2 bg-[#3d6358] transition-all duration-500 sm:top-1/2 sm:h-1"
           style={{
             width: `${((currentStep - 1) / (steps.length - 1)) * 100}%`,
           }}
@@ -69,17 +69,17 @@ export default function OrderStepper({ orderStatus }: OrderStepperProps) {
           return (
             <div
               key={step.id}
-              className="relative z-10 flex flex-col items-center flex-1"
+              className="relative z-10 flex flex-1 flex-col items-center"
             >
               {/* Step Circle */}
               <div
-                className={`flex h-14 w-14 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+                className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300 sm:h-14 sm:w-14 ${
                   isActive
-                    ? "border-[#3d6358] bg-[#f0fbf8] shadow-md shadow-emerald-900/10 scale-105"
+                    ? "scale-105 border-[#3d6358] bg-[#f0fbf8] shadow-md shadow-emerald-900/10"
                     : "border-slate-200 bg-white"
-                } ${isCurrent ? "ring-4 ring-emerald-100" : ""}`}
+                } ${isCurrent ? "ring-2 ring-emerald-100 sm:ring-4" : ""}`}
               >
-                <div className="relative h-7 w-7">
+                <div className="relative h-5 w-5 sm:h-7 sm:w-7">
                   <Image
                     src={isActive ? step.activeIcon : step.inactiveIcon}
                     alt={step.title}
@@ -91,8 +91,8 @@ export default function OrderStepper({ orderStatus }: OrderStepperProps) {
 
               {/* Step Title */}
               <span
-                className={`mt-2 text-xs font-semibold text-center md:text-sm transition-colors duration-300 ${
-                  isActive ? "text-[#3d6358] font-bold" : "text-slate-400"
+                className={`mt-1.5 px-0.5 text-center text-[9px] font-semibold leading-tight transition-colors duration-300 sm:mt-2 sm:text-xs md:text-sm ${
+                  isActive ? "font-bold text-[#3d6358]" : "text-slate-400"
                 }`}
               >
                 {step.title}

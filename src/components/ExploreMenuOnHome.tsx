@@ -33,8 +33,8 @@ export default function ExploreMenuOnHome({ menus }: ExploreMenuOnHomeProps) {
   return (
     <section className="bg-[#f5ede0] px-4 py-14 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-10 text-center">
-          <h2 className="text-4xl font-black tracking-tight md:text-5xl">
+        <div className="mb-8 text-center sm:mb-10">
+          <h2 className="text-2xl font-black tracking-tight sm:text-4xl md:text-5xl">
             <span className="text-[#1a1a1a]">EXPLORE </span>
             <span className="text-[#2d6e5e]">MENU</span>
           </h2>
@@ -43,7 +43,7 @@ export default function ExploreMenuOnHome({ menus }: ExploreMenuOnHomeProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
           {visibleMenus.map((menu) => {
             const menuImageSrc = menu.menuImageUrl?.trim()||"/images/alkhafeef_logo.png";
 
@@ -51,14 +51,14 @@ export default function ExploreMenuOnHome({ menus }: ExploreMenuOnHomeProps) {
             <Link key={menu._id} href={`/explore-menu/${menu._id}`}>
               <article
                 key={menu._id}
-                className="group relative flex h-52 flex-col justify-between overflow-hidden rounded-2xl bg-white p-4 text-left text-[#1a1a1a] shadow-xl transition duration-200 hover:-translate-y-1 hover:bg-[#e05c2a] hover:text-white md:h-56 cursor-pointer"
+                className="group relative flex h-44 flex-col justify-between overflow-hidden rounded-2xl bg-white p-3 text-left text-[#1a1a1a] shadow-xl transition duration-200 hover:-translate-y-1 hover:bg-[#e05c2a] hover:text-white sm:h-52 sm:p-4 md:h-56 cursor-pointer"
               >
                 <div className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-gray-100 bg-white text-[#333] shadow-sm transition group-hover:border-[#c94d1e] group-hover:bg-[#c94d1e] group-hover:text-white">
                   <ArrowIcon />
                 </div>
 
                 <div className="relative z-10 pr-9">
-                  <h3 className="text-lg font-bold leading-tight">
+                  <h3 className="text-sm font-bold leading-tight sm:text-lg">
                     {menu.titleEnglish}
                   </h3>
                   {menu.itemCount > 0 && (

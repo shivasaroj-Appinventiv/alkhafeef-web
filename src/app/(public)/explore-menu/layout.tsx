@@ -13,11 +13,16 @@ export default function ExploreMenuLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-4">
-      <Suspense fallback={<MenuTabsSkeleton />}>
-        <ExploreMenuHeaderSection />
-      </Suspense>
-      <Suspense fallback={<ItemGridSkeleton />}>{children}</Suspense>
+    <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6">
+      <div className="flex flex-col gap-6 sm:gap-8">
+        <Suspense fallback={<MenuTabsSkeleton />}>
+          <ExploreMenuHeaderSection />
+        </Suspense>
+
+        <div className="relative z-0">
+          <Suspense fallback={<ItemGridSkeleton />}>{children}</Suspense>
+        </div>
+      </div>
     </div>
   );
 }

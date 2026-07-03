@@ -33,7 +33,7 @@ export default function ItemCard({ item, lang = "en" }: Props) {
       <div className="relative p-3">
         <Link
           href={`/items/${item._id}?menuId=${item.menuId}`}
-          className="relative block h-[200px] rounded-2xl bg-[#f7f2ea]"
+          className="relative block h-[160px] rounded-2xl bg-[#f7f2ea] sm:h-[200px]"
         >
           <ItemCardMedia item={item} />
 

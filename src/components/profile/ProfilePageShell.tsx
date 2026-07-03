@@ -10,12 +10,14 @@ export default function ProfilePageShell({
   children,
 }: ProfilePageShellProps) {
   return (
-    <div>
-      <h1 className="text-2xl font-bold text-gray-800 sm:text-3xl">{title}</h1>
+    <div className="min-w-0">
+      <h1 className="text-2xl font-bold text-[#2b2b2b] sm:text-[2rem] sm:leading-tight">
+        {title}
+      </h1>
 
-      <p className="mt-2 text-sm text-gray-500 sm:text-base">{description}</p>
+      <p className="mt-2 text-sm text-[#8a8a8a] sm:text-base">{description}</p>
 
-      <hr className="my-6 border-0 border-t border-dashed border-gray-300" />
+      <hr className="my-5 border-0 border-t border-dashed border-[#d8d8d8] sm:my-6" />
 
       {children}
     </div>

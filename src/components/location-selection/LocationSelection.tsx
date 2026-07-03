@@ -97,7 +97,7 @@ export default function LocationSelection() {
       onClose={() => dispatch(closeLocationModal())}
       closeOnBackdropClick={false}
       backdropClassName="z-[998]"
-      panelClassName="relative flex h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl bg-[#F7F4EA] shadow-xl"
+      panelClassName="relative flex h-[92dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-[#F7F4EA] shadow-xl sm:h-[90vh] sm:rounded-3xl"
     >
       <button
         type="button"
@@ -108,17 +108,17 @@ export default function LocationSelection() {
         <X size={20} />
       </button>
 
-      <div className="border-b border-[#e7dfd2] px-6 py-5 text-center">
-        <h1 className="text-lg font-bold uppercase tracking-wide text-[#113d2d]">
+      <div className="border-b border-[#e7dfd2] px-4 py-4 text-center sm:px-6 sm:py-5">
+        <h1 className="text-base font-bold uppercase tracking-wide text-[#113d2d] sm:text-lg">
           Select a Store
         </h1>
       </div>
 
-      <div className="px-6 py-4">
+      <div className="px-4 py-3 sm:px-6 sm:py-4">
         <StoreSearch value={searchQuery} onChange={handleSearch} />
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 px-6 pb-6 lg:grid-cols-2">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto px-4 pb-4 sm:px-6 sm:pb-6 lg:grid-cols-2">
         <StoreList
           stores={stores}
           activeStoreId={activeStoreId}
@@ -128,7 +128,7 @@ export default function LocationSelection() {
           onSelectService={handleSelectService}
         />
 
-        <div className="min-h-[420px] overflow-hidden rounded-2xl">
+        <div className="min-h-[240px] overflow-hidden rounded-2xl sm:min-h-[320px] lg:min-h-[420px]">
           <StoreMap
             stores={stores}
             selectedStoreId={activeStoreId}

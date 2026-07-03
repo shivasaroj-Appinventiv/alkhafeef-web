@@ -50,11 +50,11 @@ export default function OrdersPage() {
       description="View and track your active orders or browse your order history in AlKhafeef."
     >
       {/* Tabs Selection Header */}
-      <div className="mb-6 flex border-b border-[#efe8dc]">
+      <div className="mb-6 flex overflow-x-auto border-b border-[#efe8dc] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
           type="button"
           onClick={() => setActiveTab("active")}
-          className={`relative py-3.5 px-6 text-sm font-bold transition-all cursor-pointer ${
+          className={`relative shrink-0 cursor-pointer px-4 py-3 text-sm font-bold transition-all sm:px-6 sm:py-3.5 ${
             activeTab === "active"
               ? "text-[#3d6358]"
               : "text-gray-400 hover:text-[#3d6358]"
@@ -74,7 +74,7 @@ export default function OrdersPage() {
         <button
           type="button"
           onClick={() => setActiveTab("previous")}
-          className={`relative py-3.5 px-6 text-sm font-bold transition-all cursor-pointer ${
+          className={`relative shrink-0 cursor-pointer px-4 py-3 text-sm font-bold transition-all sm:px-6 sm:py-3.5 ${
             activeTab === "previous"
               ? "text-[#3d6358]"
               : "text-gray-400 hover:text-[#3d6358]"
@@ -109,9 +109,9 @@ export default function OrdersPage() {
             Try Again
           </button>
         </div>
-      ) : activeTab === "active" ? (
+      ) : activxeTab === "active" ? (
         activeOrders.length > 0 ? (
-          <div className="space-y-5 overflow-auto h-100">
+          <div className="space-y-5">
             {activeOrders.map((order) => (
               <OrderCard
                 key={order._id}
@@ -131,7 +131,7 @@ export default function OrdersPage() {
         )
       ) : previousOrders.length > 0 ? (
         <div className="space-y-5">
-          <div className="space-y-4 overflow-auto h-100">
+          <div className="space-y-4">
             {previousOrders.map((order) => (
               <OrderCard
                 key={order._id}

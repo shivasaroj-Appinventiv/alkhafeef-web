@@ -35,15 +35,15 @@ export default function BillDetails() {
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-4">
-        <p className="text-2xl font-bold text-[#2d4a3e]">
+      <div className="mt-4 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
+        <p className="text-center text-xl font-bold text-[#2d4a3e] sm:text-left sm:text-2xl">
           SR {subtotal.toFixed(2)}
         </p>
         <button
           type="button"
           onClick={validateOrder}
           disabled={isValidating}
-          className="rounded-full bg-[#F26A21] px-8 py-3 text-sm font-semibold text-white transition hover:bg-[#e65f17] cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full cursor-pointer rounded-full bg-[#F26A21] px-8 py-3 text-sm font-semibold text-white transition hover:bg-[#e65f17] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {isValidating ? "Validating..." : "Pay Now"}
         </button>

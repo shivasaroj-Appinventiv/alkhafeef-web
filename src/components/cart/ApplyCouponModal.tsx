@@ -73,7 +73,7 @@ export default function ApplyCouponModal({ open, onClose }: Props) {
         </p>
 
         <div className="relative mt-3">
-          <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-gray-400">
+          <span className="pointer-events-none absolute inset-y-0 left-4 hidden items-center text-gray-400 sm:flex">
             <svg
               viewBox="0 0 24 24"
               className="h-5 w-5"
@@ -90,12 +90,12 @@ export default function ApplyCouponModal({ open, onClose }: Props) {
           <input
             type="text"
             placeholder="Enter Coupon Code"
-            className="w-full rounded-xl border border-[#e7dfd2] bg-white py-3.5 pl-12 pr-28 text-sm text-gray-800 outline-none placeholder:text-gray-400 focus:border-[#F26A21]"
+            className="w-full rounded-xl border border-[#e7dfd2] bg-white py-3.5 pl-4 text-sm text-gray-800 outline-none placeholder:text-gray-400 focus:border-[#F26A21] sm:pl-12 sm:pr-28"
           />
 
           <button
             type="button"
-            className="absolute inset-y-1.5 right-1.5 rounded-lg bg-[#F3B091] px-5 text-sm font-semibold text-white cursor-pointer"
+            className="mt-2 w-full cursor-pointer rounded-lg bg-[#F3B091] px-5 py-2.5 text-sm font-semibold text-white sm:absolute sm:inset-y-1.5 sm:right-1.5 sm:mt-0 sm:w-auto sm:py-0"
           >
             Apply
           </button>

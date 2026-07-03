@@ -49,8 +49,7 @@ export default function HomeCarousels({ slides }: BannerCarouselProps) {
             return (
               <div
                 key={slide._id}
-                className="flex-[0_0_100%] min-w-0 relative overflow-hidden bg-[#e8c9b0]"
-                style={{ aspectRatio: "16/6.5" }}
+                className="relative min-w-0 flex-[0_0_100%] overflow-hidden bg-[#e8c9b0] aspect-[16/9] sm:aspect-[16/6.5]"
               >
                 {/* Full background image */}
 
@@ -66,7 +65,7 @@ export default function HomeCarousels({ slides }: BannerCarouselProps) {
                 <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
 
                 {/* Title + CTA */}
-                <div className="absolute left-6 top-1/2 -translate-y-1/2 z-10 max-w-xs">
+                <div className="absolute left-3 top-1/2 z-10 max-w-[70%] -translate-y-1/2 sm:left-6 sm:max-w-xs">
                   <h2
                     className="text-white font-black leading-tight tracking-tight"
                     style={{ fontSize: "clamp(20px, 3.5vw, 48px)" }}

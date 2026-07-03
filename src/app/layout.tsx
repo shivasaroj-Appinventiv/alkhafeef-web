@@ -54,7 +54,7 @@ export default function RootLayout({
               <WishlistInitializer/>
               <LocationInitializer />
               <Header />
-              <main className="bg-[#f6efe5]">{children}</main>
+              <main className="min-w-0 overflow-x-clip bg-[#f6efe5]">{children}</main>
 
               <Footer />
               <LazyOverlays />

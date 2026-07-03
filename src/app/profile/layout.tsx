@@ -13,14 +13,11 @@ export default async function PrivateLayout({
     redirect("/?login=1&callbackUrl=/profile/orders");
   }
   return (
-    <section className="bg-[#f5ede0] py-10">
-      <div className="mx-auto flex max-w-6xl items-start gap-5 px-4">
-        {/* ✅ self-start prevents sidebar from stretching full height */}
-        <div className="sticky top-6 self-start flex-shrink-0">
-          <Sidebar user={session.user} />
-        </div>
+    <section className="bg-[#f5f1e9] py-6 sm:py-8 lg:py-10">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 sm:px-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-6">
+        <Sidebar user={session.user} />
 
-        <main className="flex-1 p-4 min-w-0 overflow-hidden rounded-2xl bg-white shadow-sm h-full min-h-[calc(55vh)]">
+        <main className="min-h-[calc(55vh)] min-w-0 rounded-3xl bg-white p-4 shadow-sm sm:p-6">
           {children}
         </main>
       </div>

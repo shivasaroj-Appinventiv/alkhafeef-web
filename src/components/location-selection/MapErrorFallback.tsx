@@ -8,7 +8,7 @@ export default function MapErrorFallback({ origin }: Props) {
   const referrerPattern = `${origin}/*`;
 
   return (
-    <div className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-2xl bg-[#f3eee4] px-6 text-center text-sm text-gray-600">
+    <div className="flex h-full min-h-[240px] flex-col items-center justify-center rounded-2xl bg-[#f3eee4] px-6 text-center text-sm text-gray-600 sm:min-h-[320px] lg:min-h-[420px]">
       <p className="font-semibold text-gray-800">Google Maps could not load</p>
       <p className="mt-2 max-w-sm">
         Your API key does not allow this site. Add the referrer below in Google

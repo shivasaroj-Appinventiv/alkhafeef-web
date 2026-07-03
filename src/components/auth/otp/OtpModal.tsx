@@ -48,8 +48,8 @@ export default function OTPModal() {
             <h2 className="text-2xl font-bold">OTP CODE VERIFICATION</h2>
           </div>
 
-          <div className="p-8">
-            <p className="text-center text-gray-700 leading-7">
+          <div className="p-5 sm:p-8">
+            <p className="text-center text-sm leading-7 text-gray-700 sm:text-base">
               {isPhoneVerification
                 ? "We have sent a one-time password (OTP) to your phone number"
                 : "We have sent a one-time password (OTP) to your email address"}
@@ -73,20 +73,17 @@ export default function OTPModal() {
 
             <div className="mt-8 flex justify-center">
               <OTPInput
-                inputStyle={{
-                  width: "3rem",
-                  height: "3rem",
-                  fontSize: "1.5rem",
-                  borderRadius: "13px",
-                  border: "1px solid rgba(0,0,0,0.3)",
-                  background: "white",
-                }}
                 value={values.otp}
                 onChange={(otp) => setFieldValue("otp", otp)}
                 numInputs={6}
                 shouldAutoFocus
-                renderInput={(props) => <input {...props} />}
-                containerStyle={{ gap: "10px" }}
+                renderInput={(props) => (
+                  <input
+                    {...props}
+                    className="h-10 w-10 rounded-[13px] border border-black/30 bg-white text-center text-lg outline-none sm:h-12 sm:w-12 sm:text-2xl"
+                  />
+                )}
+                containerStyle={{ gap: "6px" }}
               />
             </div>
 

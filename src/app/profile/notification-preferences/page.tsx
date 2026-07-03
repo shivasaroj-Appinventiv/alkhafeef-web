@@ -103,27 +103,28 @@ export default function NotificationPreferencesPage() {
       {
         isDataLoading ? <ProfileListSkeleton /> :
 
-          <div className="space-y-4 p-6">
-            {
-              preferences.map((item) => (
-                <div key={item.key} className="flex items-center justify-between rounded-3xl border border-gray-200 bg-white px-6 py-6">
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900">
-                      {item.title}
-                    </h3>
+          <div className="space-y-3 sm:space-y-4">
+            {preferences.map((item) => (
+              <div
+                key={item.key}
+                className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:rounded-3xl sm:px-6 sm:py-6"
+              >
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-base font-semibold text-gray-900 sm:text-lg">
+                    {item.title}
+                  </h3>
 
-                    <p className="mt-2 text-sm text-gray-500">
-                      {item.description}
-                    </p>
-                  </div>
-                  {/* Switch */}
-                  <button
-                    onClick={() => toggle(item.key)}
-                    className={`relative h-8 w-14 rounded-full transition-all duration-300 ${settings[item.key]
-                      ? "bg-orange-500"
-                      : "bg-gray-200"
-                      } cursor-pointer`}
-                  >
+                  <p className="mt-1 text-sm text-gray-500 sm:mt-2">
+                    {item.description}
+                  </p>
+                </div>
+                {/* Switch */}
+                <button
+                  onClick={() => toggle(item.key)}
+                  className={`relative h-8 w-14 shrink-0 cursor-pointer rounded-full transition-all duration-300 ${
+                    settings[item.key] ? "bg-orange-500" : "bg-gray-200"
+                  }`}
+                >
                     <span
                       className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all duration-300 ${settings[item.key]
                         ? "left-7"
@@ -133,9 +134,7 @@ export default function NotificationPreferencesPage() {
                   </button>
 
                 </div>
-
-              ))
-            }
+              ))}
 
 
             <div className="flex justify-center pt-6">

@@ -17,8 +17,8 @@ async function MenuSection() {
 function BannerFallback() {
   return (
     <div
-      className="w-full animate-pulse rounded-2xl bg-[#e8c9b0]"
-      style={{ aspectRatio: "16/6.5" }}
+      className="w-full animate-pulse rounded-xl bg-[#e8c9b0] sm:rounded-2xl"
+      style={{ aspectRatio: "16/9" }}
     />
   );
 }
