@@ -109,7 +109,7 @@ export default function OrdersPage() {
             Try Again
           </button>
         </div>
-      ) : activxeTab === "active" ? (
+      ) : activeTab === "active" ? (
         activeOrders.length > 0 ? (
           <div className="space-y-5">
             {activeOrders.map((order) => (
