@@ -57,6 +57,14 @@ export const STORE_ENDPOINTS = {
   TOP_SEARCH_MENU: `${API_V1.USER_STORE}/topSearchMenu`,
 } as const;
 
+
+/**Contact us endpoints */
+export const CONTACT_ENDPOINTS = {
+  SUPPORT_DETAILS: `${API_V1.USER_ONBOARD}/supportDetails`,
+  FAQ_LIST: `${ADMIN_API_V1}/content/faq`,
+  CONTACT_US: `${API_V1.USER_ONBOARD}/userFeedback`,
+} as const;
+
 /** CMS / static content pages */
 export const CONTENT_ENDPOINTS = {
   DETAILS: `${ADMIN_API_V1}/content/details`,

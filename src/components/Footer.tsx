@@ -22,18 +22,18 @@ const Footer = () => {
             <div className="lg:max-w-[240px]">
               <h2 className="text-base font-semibold text-white">Get In Touch</h2>
               <nav className="mt-6 flex flex-col gap-3 text-sm text-slate-400">
-                <a href="#" className="transition hover:text-white">
+                <Link href="/contact-us" className="transition hover:text-white">
                   Contact Us
-                </a>
-                <a href="#" className="transition hover:text-white">
+                </Link>
+                <Link href="/contact-us" className="transition hover:text-white">
                   Help & Support
-                </a>
-                <a href="#" className="transition hover:text-white">
+                </Link>
+                <Link href="/contact-us" className="transition hover:text-white">
                   FAQs
-                </a>
-                <a href="#" className="transition hover:text-white">
+                </Link>
+                <Link href="/contact-us" className="transition hover:text-white">
                   Catering
-                </a>
+                </Link>
               </nav>
             </div>
 
