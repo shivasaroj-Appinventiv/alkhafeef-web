@@ -132,9 +132,10 @@ export default function Header({ lang = "en" }: HeaderProps) {
                 type="button"
                 onClick={handleLogin}
                 aria-label="Sign in"
-                className={`cursor-pointer ${iconButtonClass}`}
+                className={`cursor-pointer ${iconButtonClass} sm:w-20`}
               >
-                <User className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                {/* <User className="h-[18px] w-[18px]" strokeWidth={1.75} /> */}
+                Sign In
               </button>
             )}
           </div>

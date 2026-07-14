@@ -80,6 +80,7 @@ export default function OTPModal() {
                 renderInput={(props) => (
                   <input
                     {...props}
+                    style={{ width: "3rem", height: "3rem" }}
                     className="h-10 w-10 rounded-[13px] border border-black/30 bg-white text-center text-lg outline-none sm:h-12 sm:w-12 sm:text-2xl"
                   />
                 )}
