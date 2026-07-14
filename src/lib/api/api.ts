@@ -1,51 +1,82 @@
 import { toastService } from "@/utils/toast.service";
-import axios from "axios";
-import Cookies from "js-cookie";
+import axios, { type InternalAxiosRequestConfig } from "axios";
+import { signOut } from "next-auth/react";
+import { CLIENT_API_BASE_URL } from "@/lib/api/config";
+import {
+  getCachedAccessToken,
+  invalidateAccessTokenCache,
+} from "@/lib/api/session-cache";
+
+export interface ApiRequestConfig extends InternalAxiosRequestConfig {
+  skipSignOutOn401?: boolean;
+  skipErrorToast?: boolean;
+  useBasicAuth?: boolean;
+}
 
 export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3000/api",
-  timeout: 5000,
+  baseURL: CLIENT_API_BASE_URL,
+  timeout: 10000,
   headers: {
     "Content-Type": "application/json",
   },
 });
 
-
-
 api.interceptors.request.use(
-  (config) => {
-    config.headers["api_key"] = process.env.NEXT_PUBLIC_API_KEY;
+  async (config: ApiRequestConfig) => {
     config.headers["language"] = "en";
     config.headers["platform"] = "3";
-    config.headers["timezone"] = String(new Date().getTimezoneOffset() * -60 * 1000);
+    config.headers["timezone"] = String(
+      new Date().getTimezoneOffset() * -60 * 1000,
+    );
 
-    const token = Cookies.get("accessToken");
-    if (token) {
-      config.headers["authorization"] = `Bearer ${token}`
-    }else{
-    config.headers["authorization"] = `Basic ${process.env.NEXT_PUBLIC_BASIC_AUTH}`;
+    const token = await getCachedAccessToken();
 
+    if (config.useBasicAuth) {
+      config.headers["x-use-basic-auth"] = "true";
+    } else if (token) {
+      config.headers["authorization"] = `Bearer ${token}`;
     }
 
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
+
+function isSessionInvalidError(status?: number, data?: { type?: string }) {
+  if (status !== 401) return false;
+
+  const type = data?.type;
+  return (
+    type === "TOKEN_EXPIRED" ||
+    type === "INVALID_TOKEN" ||
+    type === "SESSION_EXPIRED" ||
+    type === "UNAUTHORIZED"
+  );
+}
 
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
-    const message = error?.response?.data?.message || "Something went wrong";
-    toastService.showToast(message, "error");
-    if (error?.response?.status === 401) {
-      Cookies.remove("accessToken");
+  async (error) => {
+    const config = error.config as ApiRequestConfig | undefined;
+    const isLogoutRequest = config?.url?.includes("/logout");
+    const skipErrorToast = config?.skipErrorToast ?? false;
+    const skipSignOut = config?.skipSignOutOn401 ?? false;
+
+    if (!isLogoutRequest && !skipErrorToast) {
+      const message = error?.response?.data?.message || "Something went wrong";
+      toastService.showToast(message, "error");
     }
 
-    // toast.error(message);
+    const shouldSignOut =
+      !isLogoutRequest &&
+      !skipSignOut &&
+      isSessionInvalidError(error?.response?.status, error?.response?.data);
+
+    if (shouldSignOut) {
+      invalidateAccessTokenCache();
+      await signOut({ redirect: false });
+    }
 
     return Promise.reject(error);
   },
 );
-
-
-

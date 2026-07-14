@@ -1,0 +1,261 @@
+[
+  {
+    "category_slug": "it_&_electronics",
+    "category_name": "IT & Electronics",
+    "category_name_arabic": "تقني والكتروني",
+    "category_image_url": "R.drawable.ic_home_chef",
+    "category_image": "it-electronics.svg",
+    "category_marker": "It_&_electronics_marker.png"
+   
+  },
+  {
+    "category_slug": "design_&_decoration",
+    "category_name": "Design & Decoration",
+    "category_name_arabic": "مصمم ديكور",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeDesign%403x.png",
+    "category_image": "design-decoration.svg",
+    "category_marker": "Design_&_Decoration_marker.png"
+  },
+  {
+    "category_slug": "heating_&_cooling",
+    "category_name": "Heating & Cooling",
+    "category_name_arabic": "فني تدفئة وتبريد",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeHeatingCooling%403x.png",
+    "category_image": "Heating-&-Cooling.svg",
+    "category_marker": "Heating_&_Cooling_marker.png"
+  },
+  {
+    "category_slug": "snow_shoveling",
+    "category_name": "Snow Shoveling",
+    "category_name_arabic": "تجريف الثلج",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeShowShoveling%403x.png",
+    "category_image": "snow-shoveling.svg",
+    "category_marker": "Snow_Shoveling_marker.png"
+  },
+  {
+    "category_slug": "events_planing",
+    "category_name": "Events Planing",
+    "category_name_arabic": "منظم فعاليات",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeEventsPlanning%403x.png",
+    "category_image": "event-planer.svg",
+    "category_marker": "Event_Planer_marker.png"
+  },
+  {
+    "category_slug": "sports_trainer",
+    "category_name": "Sports Trainer",
+    "category_name_arabic": "مدرب رياضي",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeSportsTrainer%403x.png",
+    "category_image": "Sports-Trainer.svg",
+      "category_marker": "Sports_Trainer_marker.png"
+  },
+  {
+    "category_slug": "delivery_service",
+    "category_name": "Delivery Service",
+    "category_name_arabic": "خدمة توصيل",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeDeliveryService%403x.png",
+    "category_image": "Delivery-Service.svg",
+    "category_marker": "Delivery_Service_marker.png"
+  },
+  {
+    "category_slug": "lifestyle_management",
+    "category_name": "Lifestyle Management",
+    "category_name_arabic": "إداري لنمط الحياة",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeLifestyle%403x.png",
+    "category_image": "Lifestyle.svg",
+    "category_marker": "Lifestyle_marker.png"
+  },
+  {
+    "category_slug": "chef",
+    "category_name": "Chef",
+    "category_name_arabic": "شيف",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeChef%403x.png",
+    "category_image": "chef.svg",
+    "category_marker": "Chef_marker.png"
+  },
+  {
+    "category_slug": "towing",
+    "category_name": "Towing",
+    "category_name_arabic": "سطحة",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeTowing%403x.png",
+    "category_image": "towing.svg",
+      "category_marker": "Towing_marker.png"
+  },
+  {
+    "category_slug": "consultation",
+    "category_name": "Consultation",
+    "category_name_arabic": "مستشار",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeConsultation%403x.png",
+    "category_image": "consultant.svg",
+      "category_marker": "Consultant_marker.png"
+  },
+  {
+    "category_slug": "gardener",
+    "category_name": "Gardener",
+    "category_name_arabic": "بستاني",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeGardner%403x.png",
+    "category_image": "garden-cleaner.svg",
+    "category_marker": "Gardner_marker.png"
+  },
+  {
+    "category_slug": "moving",
+    "category_name": "Moving",
+    "category_name_arabic": "نقل عفش",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeMoving%403x.png",
+    "category_image": "Moving.svg",
+    "category_marker": "Moving_marker.png"
+  },
+  {
+    "category_slug": "painter",
+    "category_name": "Painter",
+    "category_name_arabic": "دهان",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomePainter%403x.png",
+    "category_image": "Painter.svg",
+    "category_marker": "Painter_marker.png"
+  },
+  {
+    "category_slug": "barber",
+    "category_name": "Barber",
+    "category_name_arabic": "حلاق",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeBarber%403x.png",
+    "category_image": "barber.svg",
+    "category_marker": "Barber_marker.png"
+    
+  },
+  {
+    "category_slug": "artist",
+    "category_name": "Artist",
+    "category_name_arabic": "فنان",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeArtist%403x.png",
+    "category_image": "Artist.svg",
+    "category_marker": "Artist_marker.png"
+  },
+  {
+    "category_slug": "exterminator",
+    "category_name": "Exterminator",
+    "category_name_arabic": "فني مبيد حشرات",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeExterminator%403x.png",
+    "category_image": "Exterminator.svg",
+    "category_marker": "Exterminator_marker.png"
+  },
+  {
+    "category_slug": "carpenter",
+    "category_name": "Carpenter",
+    "category_name_arabic": "نجارة",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeCarpenter%403x.png",
+    "category_image": "carpentar.svg",
+    "category_marker": "Carpentar_marker.png"
+  },
+  {
+    "category_slug": "clean_worker",
+    "category_name": "Clean Worker",
+    "category_name_arabic": "خدمة نظافة",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeCleanWorker%403x.png",
+    "category_image": "Clean-Worker.svg",
+    "category_marker": "Clean_Worker_marker.png"
+  },
+  {
+    "category_slug": "body_guard",
+    "category_name": "Body Guard",
+    "category_name_arabic": "حارس شخصي",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeBodyguard%403x.png",
+    "category_image": "body-guard.svg",
+    "category_marker": "Body_Guard_marker.png"
+  },
+  {
+    "category_slug": "electrician",
+    "category_name": "Electrician",
+    "category_name_arabic": "كهربائي",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeElectrician%403x.png",
+    "category_image": "Electrician.svg",
+    "category_marker": "Electrician_marker.png"
+  },
+  {
+    "category_slug": "plumber",
+    "category_name": "Plumber",
+    "category_name_arabic": "سباك",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomePlumber%403x.png",
+    "category_image": "Plumber.svg",
+    "category_marker": "Plumber_marker.png"
+  },
+  {
+    "category_slug": "mechanic",
+    "category_name": "Mechanic",
+    "category_name_arabic": "ميكانيكي",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeMechanic%403x.png",
+    "category_image": "Mechanic.svg",
+    "category_marker": "Mechanic_marker.png"
+  },
+  {
+    "category_slug": "beauty",
+    "category_name": "Beauty",
+    "category_name_arabic": "محترف تجميل",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeBeauty%403x.png",
+    "category_image": "Beauty.svg",
+    "category_marker": "Beauty_marker.png"
+    
+  },
+  {
+    "category_slug": "health",
+    "category_name": "Health",
+    "category_name_arabic": "صحة",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeHealth%403x.png",
+    "category_image": "Health.svg",
+    "category_marker": "Health_marker.png"
+  },
+  {
+    "category_slug": "tailor",
+    "category_name": "Tailor",
+    "category_name_arabic": "خياطة",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeTailor%403x.png",
+    "category_image": "Tailor.svg",
+    "category_marker": "Tailor_marker.png"
+  },
+  {
+    "category_slug": "black_smith",
+    "category_name": "Black Smith",
+    "category_name_arabic": "حداد",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeBlackSmith%403x.png",
+    "category_image": "Black-Smith.svg",
+    "category_marker": "Black_Smith_marker.png"
+  },
+  {
+    "category_slug": "photography",
+    "category_name": "Photography",
+    "category_name_arabic": "تصوير",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomePhotography%403x.png",
+    "category_image": "Photography.svg",
+    "category_marker": "Photography_marker.png"
+  },
+  {
+    "category_slug": "food_truck",
+    "category_name": "Food Truck",
+    "category_name_arabic": "عربة طعام",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeFoodTruck%403x.png",
+    "category_image": "Food-truck.svg",
+    "category_marker": "Food_Truck_marker.png"
+  },
+  {
+    "category_slug": "car_wash",
+    "category_name": "Car Wash",
+    "category_name_arabic": "غسيل سيارات",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeCarWash%403x.png",
+    "category_image": "Car-wash.svg",
+    "category_marker": "Car_wash_marker.png"
+  },
+  {
+    "category_slug": "tutor",
+    "category_name": "Tutor",
+    "category_name_arabic": "مُعلم خصوصي",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeTutor%403x.png",
+    "category_image": "Tutor.svg",
+    "category_marker": "Tutor_marker.png"
+  },
+  {
+    "category_slug": "cable_guy",
+    "category_name": "Cable Guy",
+    "category_name_arabic": "فني ستلايت",
+    "category_image_url": "https:\/\/s3.amazonaws.com\/appinventiv-development\/flinkit_category\/icHomeCableGuy%403x.png",
+    "category_image": "Cable-Guy.svg",
+    "category_marker": "Cable_Guy_marker.png"
+  }
+]

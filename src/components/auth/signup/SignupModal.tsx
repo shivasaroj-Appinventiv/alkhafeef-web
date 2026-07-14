@@ -2,60 +2,29 @@
 
 import { Formik } from "formik";
 import { signupSchema } from "@/validations/auth.validation";
-import { useAppDispatch } from "@/redux/hooks";
-import { setStep } from "@/redux/slices/authModalSlice";
-
-interface SignupValues {
-  name: string;
-  email: string;
-  phone: string;
-}
+import { useSignup } from "./useSignup";
+import { useAppSelector } from "@/redux/hooks";
+import ProfileEditForm from "./ProfileEditForm";
 
 export default function SignupModal() {
-  const dispatch = useAppDispatch();
+  const { context } = useAppSelector((state) => state.authModal);
+  const { handleSubmit, initialValues, handlePhoneChange, handleSignin } =
+    useSignup();
+  const isEditMode = context === "profile";
 
-  const initialValues: SignupValues = {
-    name: "",
-    email: "",
-    phone: "",
-  };
-
-  const handlePhoneChange = (value: string) => {
-    let phone = value.replace(/\D/g, "");
-
-    if (phone.length > 0 && phone[0] !== "5") {
-      return "";
-    }
-
-    return phone.slice(0, 9);
-  };
+  if (isEditMode) {
+    return <ProfileEditForm />;
+  }
 
   return (
     <Formik
       initialValues={initialValues}
       validationSchema={signupSchema}
       validateOnMount
-      onSubmit={async (values, { setSubmitting }) => {
-        try {
-          const payload = {
-            name: values.name.trim(),
-            email: values.email.trim(),
-            phone: values.phone,
-            countryCode: "+966",
-          };
-
-          console.log(payload);
-
-          // const response =
-          // await authService.register(payload);
-
-          // dispatch(setStep("OTP"));
-        } catch (error) {
-          console.error(error);
-        } finally {
-          setSubmitting(false);
-        }
-      }}
+      enableReinitialize
+      onSubmit={(values, { setSubmitting }) =>
+        handleSubmit(values, setSubmitting)
+      }
     >
       {({
         values,
@@ -69,13 +38,9 @@ export default function SignupModal() {
         isValid,
       }) => (
         <form onSubmit={handleSubmit} className="p-6" noValidate>
-          {/* Heading */}
-
           <h2 className="text-center text-xl font-semibold text-gray-900">
             SIGN UP
           </h2>
-
-          {/* Name */}
 
           <div className="mt-6">
             <label
@@ -94,15 +59,13 @@ export default function SignupModal() {
               value={values.name}
               onChange={handleChange}
               onBlur={handleBlur}
-              className="h-14 w-full rounded-xl border border-gray-300 px-4 outline-none focus:border-orange-400"
+              className="h-14 w-full rounded-xl border border-gray-300 bg-white px-4 outline-none focus:border-orange-400"
             />
 
             {touched.name && errors.name && (
               <p className="mt-2 text-sm text-red-500">{errors.name}</p>
             )}
           </div>
-
-          {/* Email */}
 
           <div className="mt-4">
             <label
@@ -121,15 +84,13 @@ export default function SignupModal() {
               value={values.email}
               onChange={handleChange}
               onBlur={handleBlur}
-              className="h-14 w-full rounded-xl border border-gray-300 px-4 outline-none focus:border-orange-400"
+              className="h-14 w-full rounded-xl border border-gray-300 bg-white px-4 outline-none focus:border-orange-400"
             />
 
             {touched.email && errors.email && (
               <p className="mt-2 text-sm text-red-500">{errors.email}</p>
             )}
           </div>
-
-          {/* Phone */}
 
           <div className="mt-4">
             <label
@@ -140,7 +101,7 @@ export default function SignupModal() {
             </label>
 
             <div className="flex h-14 overflow-hidden rounded-xl border border-gray-300">
-              <div className="flex items-center border-r border-gray-200 px-4 font-medium text-gray-600">
+              <div className="flex items-center border-r border-gray-200 bg-white px-4 font-medium text-gray-600">
                 +966
               </div>
 
@@ -156,7 +117,7 @@ export default function SignupModal() {
                 onChange={(e) =>
                   setFieldValue("phone", handlePhoneChange(e.target.value))
                 }
-                className="flex-1 px-4 outline-none"
+                className="flex-1 bg-white px-4 outline-none"
               />
             </div>
 
@@ -165,30 +126,24 @@ export default function SignupModal() {
             )}
           </div>
 
-          {/* Button */}
-
           <button
             type="submit"
             disabled={!isValid || isSubmitting}
-            className="mt-6 h-14 w-full rounded-full bg-orange-400 font-semibold text-white transition hover:bg-orange-500 disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-6 h-14 w-full rounded-full bg-orange-400 font-semibold text-white transition hover:bg-orange-500 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
           >
             {isSubmitting ? "Creating Account..." : "Continue"}
           </button>
 
-          {/* Terms */}
-
           <p className="mt-5 text-center text-xs text-gray-500">
             By signing up, you agree to our{" "}
-            <span className="font-medium text-orange-500 cursor-pointer">
+            <span className="cursor-pointer font-medium text-orange-500">
               Terms of Use
             </span>{" "}
             and{" "}
-            <span className="font-medium text-orange-500 cursor-pointer">
+            <span className="cursor-pointer font-medium text-orange-500">
               Privacy Policy
             </span>
           </p>
-
-          {/* Sign In */}
 
           <div className="mt-6 text-center">
             <span className="text-sm text-gray-500">
@@ -197,8 +152,8 @@ export default function SignupModal() {
 
             <button
               type="button"
-              onClick={() => dispatch(setStep("LOGIN"))}
-              className="ml-2 text-sm font-semibold text-orange-500 hover:text-orange-600 cursor-pointer"
+              onClick={handleSignin}
+              className="ml-2 cursor-pointer text-sm font-semibold text-orange-500 hover:text-orange-600"
             >
               Sign In
             </button>

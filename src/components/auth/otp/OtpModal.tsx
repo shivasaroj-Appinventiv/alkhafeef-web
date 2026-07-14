@@ -2,42 +2,36 @@
 
 import OTPInput from "react-otp-input";
 import { Formik } from "formik";
-import { setStep } from "@/redux/slices/authModalSlice";
-import { useAppDispatch } from "@/redux/hooks";
 import { otpSchema } from "@/validations/auth.validation";
-import { useOtpVerification } from "./useOtpVerfication";
+import { useOtpModal } from "./useOtpModal";
 
-interface OTPModalProps {
-  mobileNo: string;
-}
-
-export default function OTPModal({
-  mobileNo,
-}: OTPModalProps) {
-  const dispatch = useAppDispatch();
+export default function OTPModal() {
   const {
     verifyOtp,
     resendOtp,
     seconds,
-  } = useOtpVerification(mobileNo);
+    otpDestination,
+    isPhoneVerification,
+    countryCode,
+    handleEditDetails,
+    isProfileFlow,
+  } = useOtpModal();
 
   const minutes = Math.floor(seconds / 60);
-
   const remainingSeconds = seconds % 60;
 
   return (
     <Formik
-      initialValues={{
-        otp: "",
-      }}
+      key={`${isProfileFlow}-${isPhoneVerification}-${otpDestination}`}
+      initialValues={{ otp: "" }}
       validationSchema={otpSchema}
       onSubmit={(values, { setSubmitting }) =>
         verifyOtp(
           {
-            mobileNo,
+            mobileNo: otpDestination,
             mobileOtp: values.otp,
           },
-          setSubmitting
+          setSubmitting,
         )
       }
     >
@@ -49,33 +43,29 @@ export default function OTPModal({
         handleSubmit,
         isSubmitting,
       }) => (
-        <form
-          onSubmit={handleSubmit}
-          className="w-full"
-        >
+        <form onSubmit={handleSubmit} className="w-full">
           <div className="border-b py-5 text-center">
-            <h2 className="text-2xl font-bold">
-              OTP CODE VERIFICATION
-            </h2>
+            <h2 className="text-2xl font-bold">OTP CODE VERIFICATION</h2>
           </div>
 
-          <div className="p-8">
-            <p className="text-center text-gray-700 leading-7">
-              We have sent a one-time password
-              (OTP) to your phone number
+          <div className="p-5 sm:p-8">
+            <p className="text-center text-sm leading-7 text-gray-700 sm:text-base">
+              {isPhoneVerification
+                ? "We have sent a one-time password (OTP) to your phone number"
+                : "We have sent a one-time password (OTP) to your email address"}
             </p>
 
             <div className="mt-3 text-center">
               <span className="text-xl font-semibold">
-                +966-{mobileNo}
+                {isPhoneVerification
+                  ? `+${countryCode}-${otpDestination}`
+                  : otpDestination}
               </span>
 
               <button
                 type="button"
-                onClick={() =>
-                  dispatch(setStep("LOGIN"))
-                }
-                className="ml-2 text-orange-500 text-sm hover:underline"
+                onClick={handleEditDetails}
+                className="ml-2 cursor-pointer text-sm text-orange-500 hover:underline"
               >
                 Edit
               </button>
@@ -84,31 +74,16 @@ export default function OTPModal({
             <div className="mt-8 flex justify-center">
               <OTPInput
                 value={values.otp}
-                onChange={(otp) =>
-                  setFieldValue("otp", otp)
-                }
+                onChange={(otp) => setFieldValue("otp", otp)}
                 numInputs={6}
                 shouldAutoFocus
                 renderInput={(props) => (
                   <input
                     {...props}
-                    className="
-                    h-14
-                    w-14
-                    rounded-xl
-                    border
-                    border-gray-300
-                    text-center
-                    text-xl
-                    font-semibold
-                    outline-none
-                    focus:border-orange-500
-                  "
+                    className="h-10 w-10 rounded-[13px] border border-black/30 bg-white text-center text-lg outline-none sm:h-12 sm:w-12 sm:text-2xl"
                   />
                 )}
-                containerStyle={{
-                  gap: "10px",
-                }}
+                containerStyle={{ gap: "6px" }}
               />
             </div>
 
@@ -120,28 +95,10 @@ export default function OTPModal({
 
             <button
               type="submit"
-              disabled={
-                values.otp.length !== 6 ||
-                isSubmitting
-              }
-              className="
-                mt-8
-                h-14
-                w-full
-                rounded-full
-                bg-[#EAA47A]
-                font-semibold
-                text-white
-                transition
-                hover:bg-[#e79260]
-                cursor-pointer
-                disabled:opacity-50
-                disabled:cursor-not-allowed
-              "
+              disabled={values.otp.length !== 6 || isSubmitting}
+              className="mt-8 h-14 w-full rounded-full bg-[#f17022] font-semibold text-white transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {isSubmitting
-                ? "Verifying..."
-                : "Verify"}
+              {isSubmitting ? "Verifying..." : "Verify"}
             </button>
 
             <div className="mt-8 text-center">
@@ -149,21 +106,14 @@ export default function OTPModal({
                 <p className="text-gray-700">
                   Resend code in{" "}
                   <span className="font-semibold text-orange-500">
-                    {minutes}:
-                    {remainingSeconds
-                      .toString()
-                      .padStart(2, "0")}
+                    {minutes}:{remainingSeconds.toString().padStart(2, "0")}
                   </span>
                 </p>
               ) : (
                 <button
                   type="button"
                   onClick={resendOtp}
-                  className="
-                    font-semibold
-                    text-orange-500
-                    hover:underline
-                  "
+                  className="cursor-pointer font-semibold text-orange-500 hover:underline"
                 >
                   Resend OTP
                 </button>
