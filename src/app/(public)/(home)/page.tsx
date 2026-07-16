@@ -3,6 +3,7 @@ import ExploreMenuOnHome from "@/components/ExploreMenuOnHome";
 import HomeCarousals from "@/components/HomeCarousals";
 import { fetchBanners } from "@/lib/bannerFtecher";
 import { fetchMenList } from "@/lib/menuListFetcher";
+import FavoritePick from "@/components/FavoritePick";
 
 async function BannerSection() {
   const banners = await fetchBanners();
@@ -40,7 +41,8 @@ function MenuFallback() {
   );
 }
 
-const Page = () => {
+const Page = async () => {
+
   return (
     <div className="space-y-8">
       <Suspense fallback={<BannerFallback />}>
@@ -49,6 +51,7 @@ const Page = () => {
 
       <Suspense fallback={<MenuFallback />}>
         <MenuSection />
+         <FavoritePick />
       </Suspense>
     </div>
   );
